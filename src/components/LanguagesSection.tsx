@@ -1,43 +1,46 @@
 interface Language {
   name: string;
-  level: 'Native' | 'Fluent' | 'Conversational' | 'Basic';
-  flag: string;
+  level: "A2" | "B1" | "B2" | "C1" | "Native";
+  flagPath: string; // Changed from 'flag' to 'flagPath'
 }
 
 const languages: Language[] = [
-  { name: "English", level: "Native", flag: "🇺🇸" },
-  { name: "Spanish", level: "Fluent", flag: "🇪🇸" },
-  { name: "French", level: "Conversational", flag: "🇫🇷" },
-  { name: "Japanese", level: "Basic", flag: "🇯🇵" }
+  { name: "French", level: "Native", flagPath: "/src/assets/icons/flags/fr.svg" },
+  { name: "English", level: "C1", flagPath: "/src/assets/icons/flags/us.svg" },
+  { name: "Aramaic", level: "B2", flagPath: "/src/assets/icons/flags/aramaic.svg" },
+  { name: "Dutch", level: "A2", flagPath: "/src/assets/icons/flags/nl.svg" },
 ];
 
 const getLevelColor = (level: string) => {
   switch (level) {
-    case 'Native': return 'bg-green-500';
-    case 'Fluent': return 'bg-blue-500';
-    case 'Conversational': return 'bg-yellow-500';
-    case 'Basic': return 'bg-orange-500';
-    default: return 'bg-gray-500';
+   case 'Native': return 'bg-red-500';
+   case "C2": return 'bg-orange-400';
+   case 'C1': return 'bg-orange-400';
+   case 'B2': return 'bg-yellow-400';
+   case 'B1': return 'bg-yellow-400';
+   case 'A2': return 'bg-green-400';
+   default: return 'bg-gray-400';
   }
 };
 
 const getLevelWidth = (level: string) => {
   switch (level) {
     case 'Native': return 'w-full';
-    case 'Fluent': return 'w-4/5';
-    case 'Conversational': return 'w-3/5';
-    case 'Basic': return 'w-2/5';
-    default: return 'w-1/5';
+    case 'C1': return 'w-4/5';
+    case 'B2': return 'w-3/5';
+    case 'B1': return 'w-2/5';
+    case 'A2': return 'w-1/5';
+    default: return 'w-0';
   }
 };
 
-import { Globe } from 'lucide-react';
+import { Languages } from 'lucide-react';
 
 export const LanguagesSection = () => {
   return (
     <section className="bg-gradient-surface rounded-lg p-8 shadow-card border border-resume-border">
       <h2 className="text-2xl font-bold text-resume-text-primary mb-6 border-b border-resume-border pb-2 flex items-center gap-3">
-        <Globe className="w-6 h-6 text-resume-accent" />
+        <Languages className="w-6 h-6 text-resume-accent" />
         Languages
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -45,7 +48,11 @@ export const LanguagesSection = () => {
           <div key={index} className="space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-2xl">{language.flag}</span>
+                <img
+                  src={language.flagPath}
+                  alt={`${language.name} flag`}
+                  className="w-8 h-8 object-contain"
+                />
                 <span className="text-resume-text-primary font-medium">{language.name}</span>
               </div>
               <span className={`inline-block px-2 py-1 rounded-full text-xs text-white ${getLevelColor(language.level)}`}>

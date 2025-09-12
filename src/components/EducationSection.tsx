@@ -1,25 +1,28 @@
 interface EducationItem {
   degree: string;
   institution: string;
-  location: string;
   dateRange: string;
   description: string;
 }
 
 const education: EducationItem[] = [
   {
-    degree: "Master of Science in Computer Science",
-    institution: "Stanford University",
-    location: "Stanford, CA",
-    dateRange: "2017 - 2019",
-    description: "Specialized in Machine Learning and Distributed Systems. Thesis on scalable microservices architecture. GPA: 3.8/4.0"
+    degree: "Master of Engineering",
+    institution: "UCLouvain",
+    dateRange: "2025 - Present",
+    description: "Currently pursuing a master's degree in Applied Mathematics at UCLouvain"
   },
   {
-    degree: "Bachelor of Science in Software Engineering",
-    institution: "University of California, Berkeley",
-    location: "Berkeley, CA",
-    dateRange: "2013 - 2017",
-    description: "Core coursework in algorithms, data structures, and software design. Dean's List for 6 semesters. GPA: 3.7/4.0"
+    degree: "Bachelor of Engineering",
+    institution: "UCLouvain",
+    dateRange: "2022 - 2025",
+    description: "Completed a bachelor of engineering with majors in Computer Science and Applied Mathematics"
+  },
+  {
+    degree: "High School",
+    institution: "Lycée Martin V",
+    dateRange: "2016 - 2022",
+    description: "Completed high school with majors in Science and Mathematics"
   }
 ];
 
@@ -42,7 +45,7 @@ export const EducationSection = () => {
                   {edu.degree}
                 </h3>
                 <h4 className="text-lg text-resume-accent font-medium">
-                  {edu.institution} • {edu.location}
+                  {edu.institution}
                 </h4>
                 <p className="text-resume-text-secondary mt-2 leading-relaxed">
                   {edu.description}

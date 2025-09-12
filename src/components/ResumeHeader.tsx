@@ -1,6 +1,6 @@
-import { Mail, Phone, MapPin, Github, Linkedin, Download } from 'lucide-react';
+import { Mail, Phone, MapPin, Github, Linkedin, Download, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import profilePhoto from '@/assets/profile-photo.jpg';
+import profilePhoto from '@/assets/DSC00278.jpg';
 
 export const ResumeHeader = () => {
   return (
@@ -11,7 +11,7 @@ export const ResumeHeader = () => {
           <img
             src={profilePhoto}
             alt="Professional headshot"
-            className="w-32 h-32 rounded-full object-cover border-4 border-resume-accent shadow-hover"
+            className="w-36 h-36 rounded-full object-cover border-4 border-resume-accent shadow-hover"
           />
         </div>
 
@@ -19,10 +19,10 @@ export const ResumeHeader = () => {
         <div className="flex-1 space-y-6">
           <div>
             <h1 className="text-4xl md:text-5xl font-bold text-resume-text-primary mb-2">
-              John Doe
+              Lucas Ahou
             </h1>
             <h2 className="text-xl text-resume-accent font-medium">
-              Full Stack Developer
+              Engineering Student in Applied Mathematics
             </h2>
           </div>
 
@@ -30,32 +30,34 @@ export const ResumeHeader = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="flex items-center gap-3 text-resume-text-secondary">
               <MapPin className="w-4 h-4 text-resume-accent" />
-              <span>123 Main Street, City, State 12345</span>
+              <span>Louvain-la-Neuve, Belgium</span>
             </div>
             <div className="flex items-center gap-3 text-resume-text-secondary">
               <Mail className="w-4 h-4 text-resume-accent" />
-              <span>john.doe@email.com</span>
+              <span>ahou.lucas@gmail.com</span>
             </div>
             <div className="flex items-center gap-3 text-resume-text-secondary">
               <Phone className="w-4 h-4 text-resume-accent" />
-              <span>+1 (555) 123-4567</span>
+              <span>+32 489 68 41 18</span>
             </div>
             <div className="flex items-center gap-3">
               <Github className="w-4 h-4 text-resume-accent" />
               <a 
-                href="https://github.com/johndoe" 
+                href="https://github.com/AhouLucas" 
                 className="text-resume-text-secondary hover:text-resume-accent transition-smooth"
+                target="_blank"
               >
-                github.com/johndoe
+                GitHub
               </a>
             </div>
             <div className="flex items-center gap-3">
               <Linkedin className="w-4 h-4 text-resume-accent" />
               <a 
-                href="https://linkedin.com/in/johndoe" 
+                href="https://www.linkedin.com/in/lucas-ahou-a345592a0/" 
                 className="text-resume-text-secondary hover:text-resume-accent transition-smooth"
+                target="_blank"
               >
-                linkedin.com/in/johndoe
+                LinkedIn
               </a>
             </div>
           </div>
@@ -65,9 +67,12 @@ export const ResumeHeader = () => {
             <Button 
               variant="outline" 
               className="border-resume-accent text-resume-accent hover:bg-resume-accent hover:text-white transition-smooth"
+              onClick={() => {
+                window.open('/resume/resume.pdf', '_blank');
+              }}
             >
-              <Download className="w-4 h-4 mr-2" />
-              Download PDF
+              <FileText className="w-4 h-4" />
+              See PDF
             </Button>
           </div>
         </div>

@@ -1,34 +1,34 @@
 interface Award {
   title: string;
-  organization: string;
   dateRange: string;
   description: string;
 }
 
 const awards: Award[] = [
   {
-    title: "Outstanding Innovation Award",
-    organization: "Tech Innovations Inc.",
-    dateRange: "2023",
-    description: "Recognized for developing a machine learning system that improved user engagement by 45% and generated $2M in additional revenue."
+    title: "HackYeah 2024 - Biggest Hackathon in Europe",
+    dateRange: "Sep 2024",
+    description: "Won first place at Europe’s biggest stationary hackathon in the Cybersecurity task"
   },
   {
-    title: "Best Mobile App - Developer's Choice",
-    organization: "Bay Area Dev Conference",
-    dateRange: "2022",
-    description: "Won first place for building a React Native app that helps developers track and optimize their coding productivity."
+    title: "Hackathon 24h 3rd Edition by CECI-BEST",
+    dateRange: "April 2024",
+    description: "Won first place at CECI-BEST's 3rd Edition 24h hackathon"
   },
   {
-    title: "Academic Excellence Scholarship",
-    organization: "Stanford University",
-    dateRange: "2018",
-    description: "Merit-based scholarship awarded to top 5% of graduate students in Computer Science program."
+    title: "Gamejam organized by Louvain-li-Nux",
+    dateRange: "March 2024",
+    description: "Third place in a 24h gamejam organized by Louvain-li-Nux"
   },
   {
-    title: "Hackathon Grand Prize Winner",
-    organization: "Silicon Valley Code Challenge",
-    dateRange: "2021",
-    description: "Led team to victory by creating an AI-powered code review tool that reduces review time by 60%."
+    title: "Hackathon 24h 2nd Edition by CECI-BEST",
+    dateRange: "Nov 2023",
+    description: "Second place at CECI-BEST's 2nd Edition 24h hackathon"
+  },
+  {
+    title: "Hackathon 24h 1st Edition by CECI-BEST",
+    dateRange: "March 2023",
+    description: "Third place at CECI-BEST's 1st Edition 24h hackathon"
   }
 ];
 
@@ -39,7 +39,7 @@ export const AwardsSection = () => {
     <section className="bg-gradient-surface rounded-lg p-8 shadow-card border border-resume-border">
       <h2 className="text-2xl font-bold text-resume-text-primary mb-6 border-b border-resume-border pb-2 flex items-center gap-3">
         <Award className="w-6 h-6 text-resume-accent" />
-        Awards & Recognition
+        Awards
       </h2>
       <div className="space-y-6">
         {awards.map((award, index) => (
@@ -50,9 +50,9 @@ export const AwardsSection = () => {
                 <h3 className="text-xl font-semibold text-resume-text-primary">
                   {award.title}
                 </h3>
-                <h4 className="text-lg text-resume-accent font-medium">
+                {/* <h4 className="text-lg text-resume-accent font-medium">
                   {award.organization}
-                </h4>
+                </h4> */}
                 <p className="text-resume-text-secondary mt-2 leading-relaxed">
                   {award.description}
                 </p>

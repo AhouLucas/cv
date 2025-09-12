@@ -8,10 +8,8 @@ export const AboutSection = () => {
         About Me
       </h2>
       <p className="text-resume-text-secondary leading-relaxed text-lg">
-        Passionate full-stack developer with 5+ years of experience building scalable web applications. 
-        I specialize in React, Node.js, and cloud technologies, with a strong focus on creating intuitive 
-        user experiences and robust backend systems. I thrive in collaborative environments and am always 
-        eager to learn new technologies and tackle complex challenges that drive innovation and business growth.
+      Engineering student with a Bachelor in Computer Science and Applied Mathematics, passionate about programming and problem-solving. 
+      With strong analytical skills demonstrated through competitive hackathons and research projects, I am currently expanding my expertise through a master’s degree in Applied Mathematics.
       </p>
     </section>
   );

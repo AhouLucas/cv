@@ -25,7 +25,7 @@
     --muted: 220 13% 15%;
     --muted-foreground: 215 20% 65%;
 
-    --accent: 217 91% 60%;
+    --accent: 270 35% 65%; /* Medium pale purple */
     --accent-foreground: 220 13% 9%;
 
     --destructive: 0 84% 60%;
@@ -44,16 +44,16 @@
     --resume-border: 220 13% 18%;
     --resume-text-primary: 210 20% 95%;
     --resume-text-secondary: 215 20% 65%;
-    --resume-accent: 217 91% 60%;
-    --resume-accent-soft: 217 91% 60% / 0.1;
+    --resume-accent: 270 35% 65%; /* Medium pale purple */
+    --resume-accent-soft: 270 35% 65% / 0.1; /* Medium pale purple */
     
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(217 91% 70%));
+    --gradient-primary: linear-gradient(135deg, hsl(270 35% 65%), hsl(270 35% 75%)); /* Medium pale purple */
     --gradient-surface: linear-gradient(135deg, hsl(220 13% 12%), hsl(220 13% 14%));
     
     /* Shadows */
     --shadow-card: 0 4px 12px hsl(220 13% 5% / 0.4);
-    --shadow-hover: 0 8px 25px hsl(217 91% 60% / 0.15);
+    --shadow-hover: 0 8px 25px hsl(270 35% 65% / 0.15); /* Medium pale purple */
 
     /* Animations */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -63,7 +63,7 @@
 
     --sidebar-foreground: 240 5.3% 26.1%;
 
-    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary: 270 35% 60%; /* Medium pale purple */
 
     --sidebar-primary-foreground: 0 0% 98%;
 
@@ -73,7 +73,7 @@
 
     --sidebar-border: 220 13% 91%;
 
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-ring: 270 35% 65%; /* Medium pale purple */
   }
 
   .dark {
@@ -95,7 +95,7 @@
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
 
-    --accent: 217.2 32.6% 17.5%;
+    --accent: 270 25% 55%; /* Medium pale purple */
     --accent-foreground: 210 40% 98%;
 
     --destructive: 0 62.8% 30.6%;
@@ -106,12 +106,12 @@
     --ring: 212.7 26.8% 83.9%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary: 270 25% 50%; /* Medium pale purple */
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 240 3.7% 15.9%;
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-ring: 270 25% 55%; /* Medium pale purple */
   }
 }
 

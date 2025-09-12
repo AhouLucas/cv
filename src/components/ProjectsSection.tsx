@@ -1,9 +1,10 @@
-import { ExternalLink, Github, Code } from 'lucide-react';
+import { ExternalLink, Github, Code, ShieldCheck, Bot, Gamepad, Cpu } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
 interface Project {
   title: string;
+  icon?: React.ComponentType<any>;
   description: string;
   technologies: string[];
   githubUrl: string;
@@ -11,28 +12,32 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: "E-Commerce Platform",
-    description: "Full-stack e-commerce solution with real-time inventory management, payment processing, and admin dashboard. Built with React, Node.js, and PostgreSQL.",
-    technologies: ["React", "Node.js", "PostgreSQL", "Stripe API", "AWS"],
-    githubUrl: "https://github.com/johndoe/ecommerce-platform"
+    title: "Scam Detection",
+    icon: ShieldCheck,
+    description: "HackYeah 2024 winning project: Developed a browser extension that detects scam online stores",
+    technologies: ["Python", "Web Scraping", "Algorithms"],
+    githubUrl: "https://github.com/Team-Denis/HackYeah2024"
   },
   {
-    title: "AI Code Assistant",
-    description: "VS Code extension that provides intelligent code suggestions and automated refactoring using machine learning. Trained on 100k+ code repositories.",
-    technologies: ["TypeScript", "Python", "TensorFlow", "VS Code API"],
-    githubUrl: "https://github.com/johndoe/ai-code-assistant"
+    title: "Tetris AI Bot",
+    icon: Bot,
+    description: "Tetris Bot using NEAT genetic algorithm",
+    technologies: ["Python", "NEAT", "AI"],
+    githubUrl: "https://github.com/Team-Denis/DenisTetris"
   },
   {
-    title: "Real-time Chat Application",
-    description: "Scalable chat application supporting 10k+ concurrent users with features like file sharing, emoji reactions, and video calls.",
-    technologies: ["React", "Socket.io", "MongoDB", "WebRTC", "Docker"],
-    githubUrl: "https://github.com/johndoe/realtime-chat"
+    title: "NES Emulator",
+    icon: Gamepad,
+    description: "NES Emulator written entirely in C",
+    technologies: ["C", "Emulation"],
+    githubUrl: "https://github.com/AhouLucas/nes-emulator"
   },
   {
-    title: "Task Management Dashboard",
-    description: "Project management tool with Kanban boards, time tracking, and team collaboration features. Includes analytics and reporting.",
-    technologies: ["Next.js", "GraphQL", "Prisma", "Redis", "Vercel"],
-    githubUrl: "https://github.com/johndoe/task-dashboard"
+    title: "CHIP-8 Emulator",
+    icon: Cpu,
+    description: "CHIP-8 Interpreter written entirely in C",
+    technologies: ["C", "Emulation"],
+    githubUrl: "https://github.com/AhouLucas/chip8-emulator"
   }
 ];
 
@@ -47,7 +52,7 @@ export const ProjectsSection = () => {
         <Button 
           variant="outline" 
           className="border-resume-accent text-resume-accent hover:bg-resume-accent hover:text-white transition-smooth"
-          onClick={() => window.open('https://github.com/johndoe', '_blank')}
+          onClick={() => window.open('https://github.com/AhouLucas', '_blank')}
         >
           <Github className="w-4 h-4 mr-2" />
           View All Repositories
@@ -63,7 +68,10 @@ export const ProjectsSection = () => {
           >
             <CardHeader>
               <CardTitle className="flex items-center justify-between text-resume-text-primary group-hover:text-resume-accent transition-smooth">
-                {project.title}
+                <span className="flex items-center">
+                  {project.icon && <project.icon className="w-6 h-6 mr-2" />}
+                  {project.title}
+                </span>
                 <ExternalLink className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-smooth" />
               </CardTitle>
               <CardDescription className="text-resume-text-secondary">

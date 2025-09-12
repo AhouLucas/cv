@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, Settings } from 'lucide-react';
+import { ChevronDown, ChevronUp, Settings, Wrench } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 interface AreaOfInterest {
@@ -9,46 +9,48 @@ interface AreaOfInterest {
 
 interface ProgrammingLanguage {
   name: string;
-  level: 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
+  level: 'Beginner' | 'Intermediate' | 'Advanced' | 'Fluent';
   iconPath: string;
 }
 
 const areasOfInterest: AreaOfInterest[] = [
   {
     name: "Machine Learning & AI",
-    courses: ["Deep Learning Fundamentals", "Natural Language Processing", "Computer Vision", "Neural Networks"]
+    courses: ["Statistics", "Data Science", "AI", "Stochastic Optimal Control and Reinforcement Learning"]
   },
   {
-    name: "Cloud Architecture",
-    courses: ["AWS Solutions Architect", "Docker & Kubernetes", "Microservices Design", "Serverless Computing"]
+    name: "Mathematical Modelling",
+    courses: ["Optimization", "Linear Control", "Graph Theory", "Numerical Methods", "Stochastic Processes", "PDEs"]
   },
   {
-    name: "Full Stack Development",
-    courses: ["Advanced React Patterns", "Node.js Mastery", "Database Design", "API Development"]
+    name: "Algorithms & Data Structures",
+    courses: ["Algorithms, Data Structures & Complexity"]
+  },
+  {
+    name: "Low level Programming",
+    courses: ["Computer Systems", "Efficient Programming in C"]
   }
 ];
 
 const programmingLanguages: ProgrammingLanguage[] = [
-  { name: "JavaScript", level: "Expert", iconPath: "/src/assets/icons/languages/javascript.svg" },
-  { name: "TypeScript", level: "Advanced", iconPath: "/src/assets/icons/languages/typescript.svg" },
-  { name: "Python", level: "Advanced", iconPath: "/src/assets/icons/languages/python.svg" },
-  { name: "Java", level: "Intermediate", iconPath: "/src/assets/icons/languages/java.svg" },
-  { name: "Go", level: "Intermediate", iconPath: "/src/assets/icons/languages/go.svg" },
-  { name: "Rust", level: "Beginner", iconPath: "/src/assets/icons/languages/rust.svg" }
+  { name: "Python", level: "Fluent", iconPath: "/src/assets/icons/languages/python.svg" },
+  { name: "C", level: "Fluent", iconPath: "/src/assets/icons/languages/c.svg" },
+  { name: "Java", level: "Advanced", iconPath: "/src/assets/icons/languages/java.svg" },
+  { name: "Rust", level: "Intermediate", iconPath: "/src/assets/icons/languages/rust.svg" },
+  { name: "TypeScript", level: "Intermediate", iconPath: "/src/assets/icons/languages/typescript.svg" },
+  { name: "Golang", level: "Beginner", iconPath: "/src/assets/icons/languages/golang.svg" },
 ];
 
 const otherSkills = [
-  "React/Next.js", "Node.js/Express", "PostgreSQL/MongoDB", 
-  "AWS/GCP", "Docker/Kubernetes", "GraphQL/REST APIs",
-  "Git/GitHub", "CI/CD Pipelines", "Testing (Jest/Cypress)"
+  "Version Control (Git)", "Docker", "SQLite", "Python Packages (NumPy, SciPy, Pandas, Matplotlib)",
 ];
 
 const getLevelColor = (level: string) => {
   switch (level) {
-    case 'Expert': return 'bg-green-500';
-    case 'Advanced': return 'bg-blue-500';
+    case 'Fluent': return 'bg-red-500';
+    case 'Advanced': return 'bg-orange-500';
     case 'Intermediate': return 'bg-yellow-500';
-    case 'Beginner': return 'bg-orange-500';
+    case 'Beginner': return 'bg-green-500';
     default: return 'bg-gray-500';
   }
 };
@@ -69,14 +71,14 @@ export const SkillsSection = () => {
   return (
     <section className="bg-gradient-surface rounded-lg p-8 shadow-card border border-resume-border">
       <h2 className="text-2xl font-bold text-resume-text-primary mb-6 border-b border-resume-border pb-2 flex items-center gap-3">
-        <Settings className="w-6 h-6 text-resume-accent" />
-        Skills & Expertise
+        <Wrench className="w-6 h-6 text-resume-accent" />
+        Skills
       </h2>
 
       {/* Areas of Interest */}
       <div className="mb-8">
         <h3 className="text-xl font-semibold text-resume-text-primary mb-4">Areas of Interest</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {areasOfInterest.map((area, index) => (
             <Card 
               key={index} 
@@ -94,10 +96,10 @@ export const SkillsSection = () => {
               </CardHeader>
               {expandedCards.has(index) && (
                 <CardContent className="pt-0">
-                  <ul className="space-y-2">
+                  <p className="text-sm text-resume-text-secondary mb-2">Relevant Courses:</p>
+                  <ul className="space-y-2 list-disc pl-4 marker:text-resume-accent">
                     {area.courses.map((course, courseIndex) => (
-                      <li key={courseIndex} className="text-sm text-resume-text-secondary flex items-center">
-                        <span className="w-2 h-2 bg-resume-accent rounded-full mr-2"></span>
+                      <li key={courseIndex} className="text-sm text-resume-text-secondary">
                         {course}
                       </li>
                     ))}
@@ -120,7 +122,7 @@ export const SkillsSection = () => {
                   <img 
                     src={lang.iconPath} 
                     alt={`${lang.name} icon`}
-                    className="w-6 h-6 object-contain"
+                    className="w-20 h-20 object-contain"
                     onError={(e) => {
                       // Fallback to text if SVG fails to load
                       const target = e.currentTarget as HTMLImageElement;
@@ -143,7 +145,7 @@ export const SkillsSection = () => {
 
       {/* Other Skills */}
       <div>
-        <h3 className="text-xl font-semibold text-resume-text-primary mb-4">Technologies & Tools</h3>
+        <h3 className="text-xl font-semibold text-resume-text-primary mb-4">Other Programming Skills</h3>
         <div className="flex flex-wrap gap-2">
           {otherSkills.map((skill, index) => (
             <span 

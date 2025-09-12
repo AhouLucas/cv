@@ -1,32 +1,34 @@
 interface ExperienceItem {
   title: string;
   company: string;
-  location: string;
   dateRange: string;
   description: string;
 }
 
 const experiences: ExperienceItem[] = [
   {
-    title: "Senior Full Stack Developer",
-    company: "Tech Innovations Inc.",
-    location: "San Francisco, CA",
-    dateRange: "2022 - Present",
-    description: "Led development of microservices architecture serving 100k+ users. Built React applications with TypeScript and implemented CI/CD pipelines reducing deployment time by 60%."
+    title: "Summer Intern",
+    company: "N-SIDE S.A.",
+    dateRange: "Jul 2025 - Aug 2025",
+    description: "Worked on the development of a supply chain algorithm in the context of clinical testing"
   },
   {
-    title: "Full Stack Developer",
-    company: "Digital Solutions LLC",
-    location: "Austin, TX",
-    dateRange: "2020 - 2022",
-    description: "Developed e-commerce platforms using React and Node.js. Collaborated with cross-functional teams to deliver features that increased user engagement by 40%."
+    title: "Teaching Staff",
+    company: "UCLouvain",
+    dateRange: "Sep 2024 - Jan 2025",
+    description: "Supervised exercice sessions for the linear algebra course for engineering students at École Polytechnique de Louvain"
   },
   {
-    title: "Frontend Developer",
-    company: "StartupCo",
-    location: "Remote",
-    dateRange: "2019 - 2020",
-    description: "Built responsive web applications and mobile-first designs. Optimized application performance resulting in 50% faster load times."
+    title: "Research Intern",
+    company: "ICTEAM",
+    dateRange: "Jul 2024 - Aug 2024",
+    description: "Worked on the development of a Python package for an optimization method recommendation algorithm in the ICTEAM with Pr. François Glineur and Dr. Sofiane Tanji"
+  },
+  {
+    title: "Teaching Staff",
+    company: "UCLouvain",
+    dateRange: "Jun 2023",
+    description: "Supervised preparatory sessions for high school students aiming to pass the engineering admission exam"
   }
 ];
 
@@ -37,7 +39,7 @@ export const ExperienceSection = () => {
     <section className="bg-gradient-surface rounded-lg p-8 shadow-card border border-resume-border">
       <h2 className="text-2xl font-bold text-resume-text-primary mb-6 border-b border-resume-border pb-2 flex items-center gap-3">
         <Briefcase className="w-6 h-6 text-resume-accent" />
-        Professional Experience
+        Experience
       </h2>
       <div className="space-y-6">
         {experiences.map((exp, index) => (
@@ -49,7 +51,7 @@ export const ExperienceSection = () => {
                   {exp.title}
                 </h3>
                 <h4 className="text-lg text-resume-accent font-medium">
-                  {exp.company} • {exp.location}
+                  {exp.company}
                 </h4>
                 <p className="text-resume-text-secondary mt-2 leading-relaxed">
                   {exp.description}
