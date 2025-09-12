@@ -1,6 +1,6 @@
 import { Mail, Phone, MapPin, Github, Linkedin, Download, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import profilePhoto from '@/assets/DSC00278.jpg';
+import profilePhoto from '@/assets/profile-photo.jpg';
 
 export const ResumeHeader = () => {
   return (
