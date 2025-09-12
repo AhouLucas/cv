@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, Settings, Wrench } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import PythonImage from '@/assets/icons/languages/python.svg';
+import CImage from '@/assets/icons/languages/c.svg';
+import JavaImage from '@/assets/icons/languages/java.svg';
+import RustImage from '@/assets/icons/languages/rust.svg';
+import TypeScriptImage from '@/assets/icons/languages/typescript.svg';
+import GolangImage from '@/assets/icons/languages/golang.svg';
 
 interface AreaOfInterest {
   name: string;
@@ -33,12 +39,12 @@ const areasOfInterest: AreaOfInterest[] = [
 ];
 
 const programmingLanguages: ProgrammingLanguage[] = [
-  { name: "Python", level: "Fluent", iconPath: "/src/assets/icons/languages/python.svg" },
-  { name: "C", level: "Fluent", iconPath: "/src/assets/icons/languages/c.svg" },
-  { name: "Java", level: "Advanced", iconPath: "/src/assets/icons/languages/java.svg" },
-  { name: "Rust", level: "Intermediate", iconPath: "/src/assets/icons/languages/rust.svg" },
-  { name: "TypeScript", level: "Intermediate", iconPath: "/src/assets/icons/languages/typescript.svg" },
-  { name: "Golang", level: "Beginner", iconPath: "/src/assets/icons/languages/golang.svg" },
+  { name: "Python", level: "Fluent", iconPath: PythonImage },
+  { name: "C", level: "Fluent", iconPath: CImage },
+  { name: "Java", level: "Advanced", iconPath: JavaImage },
+  { name: "Rust", level: "Intermediate", iconPath: RustImage },
+  { name: "TypeScript", level: "Intermediate", iconPath: TypeScriptImage },
+  { name: "Golang", level: "Beginner", iconPath: GolangImage },
 ];
 
 const otherSkills = [

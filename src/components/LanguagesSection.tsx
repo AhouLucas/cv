@@ -1,3 +1,9 @@
+import { Languages } from 'lucide-react';
+import FrImage from '@/assets/icons/flags/fr.svg';
+import UsImage from '@/assets/icons/flags/us.svg';
+import AramaicImage from '@/assets/icons/flags/aramaic.svg';
+import NlImage from '@/assets/icons/flags/nl.svg';
+
 interface Language {
   name: string;
   level: "A2" | "B1" | "B2" | "C1" | "Native";
@@ -5,10 +11,10 @@ interface Language {
 }
 
 const languages: Language[] = [
-  { name: "French", level: "Native", flagPath: "/src/assets/icons/flags/fr.svg" },
-  { name: "English", level: "C1", flagPath: "/src/assets/icons/flags/us.svg" },
-  { name: "Aramaic", level: "B2", flagPath: "/src/assets/icons/flags/aramaic.svg" },
-  { name: "Dutch", level: "A2", flagPath: "/src/assets/icons/flags/nl.svg" },
+  { name: "French", level: "Native", flagPath: FrImage },
+  { name: "English", level: "C1", flagPath: UsImage },
+  { name: "Aramaic", level: "B2", flagPath:  AramaicImage},
+  { name: "Dutch", level: "A2", flagPath: NlImage },
 ];
 
 const getLevelColor = (level: string) => {
@@ -33,8 +39,6 @@ const getLevelWidth = (level: string) => {
     default: return 'w-0';
   }
 };
-
-import { Languages } from 'lucide-react';
 
 export const LanguagesSection = () => {
   return (
