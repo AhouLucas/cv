@@ -10,7 +10,7 @@ interface AreaOfInterest {
 interface ProgrammingLanguage {
   name: string;
   level: 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
-  icon: string;
+  iconPath: string;
 }
 
 const areasOfInterest: AreaOfInterest[] = [
@@ -29,12 +29,12 @@ const areasOfInterest: AreaOfInterest[] = [
 ];
 
 const programmingLanguages: ProgrammingLanguage[] = [
-  { name: "JavaScript", level: "Expert", icon: "⚡" },
-  { name: "TypeScript", level: "Advanced", icon: "🔷" },
-  { name: "Python", level: "Advanced", icon: "🐍" },
-  { name: "Java", level: "Intermediate", icon: "☕" },
-  { name: "Go", level: "Intermediate", icon: "🔵" },
-  { name: "Rust", level: "Beginner", icon: "🦀" }
+  { name: "JavaScript", level: "Expert", iconPath: "/src/assets/icons/languages/javascript.svg" },
+  { name: "TypeScript", level: "Advanced", iconPath: "/src/assets/icons/languages/typescript.svg" },
+  { name: "Python", level: "Advanced", iconPath: "/src/assets/icons/languages/python.svg" },
+  { name: "Java", level: "Intermediate", iconPath: "/src/assets/icons/languages/java.svg" },
+  { name: "Go", level: "Intermediate", iconPath: "/src/assets/icons/languages/go.svg" },
+  { name: "Rust", level: "Beginner", iconPath: "/src/assets/icons/languages/rust.svg" }
 ];
 
 const otherSkills = [
@@ -116,7 +116,21 @@ export const SkillsSection = () => {
           {programmingLanguages.map((lang, index) => (
             <div key={index} className="text-center">
               <div className="bg-resume-surface border border-resume-border rounded-lg p-4 hover:bg-resume-surface-hover transition-smooth">
-                <div className="text-3xl mb-2">{lang.icon}</div>
+                <div className="w-8 h-8 mx-auto mb-2 flex items-center justify-center">
+                  <img 
+                    src={lang.iconPath} 
+                    alt={`${lang.name} icon`}
+                    className="w-6 h-6 object-contain"
+                    onError={(e) => {
+                      // Fallback to text if SVG fails to load
+                      const target = e.currentTarget as HTMLImageElement;
+                      const fallback = target.nextElementSibling as HTMLElement;
+                      target.style.display = 'none';
+                      if (fallback) fallback.style.display = 'block';
+                    }}
+                  />
+                  <span className="text-resume-accent font-bold text-sm hidden">{lang.name.charAt(0)}</span>
+                </div>
                 <h4 className="text-resume-text-primary font-medium text-sm mb-2">{lang.name}</h4>
                 <span className={`inline-block px-2 py-1 rounded-full text-xs text-white ${getLevelColor(lang.level)}`}>
                   {lang.level}
