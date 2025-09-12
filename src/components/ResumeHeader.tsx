@@ -1,6 +1,7 @@
 import { Mail, Phone, MapPin, Github, Linkedin, Download, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import profilePhoto from '@/assets/profile-photo.jpg';
+import pdfResume from '@/assets/latex/resume.pdf';
 
 export const ResumeHeader = () => {
   return (
@@ -68,7 +69,7 @@ export const ResumeHeader = () => {
               variant="outline" 
               className="border-resume-accent text-resume-accent hover:bg-resume-accent hover:text-white transition-smooth"
               onClick={() => {
-                window.open('/resume/resume.pdf', '_blank');
+                window.open(pdfResume, '_blank');
               }}
             >
               <FileText className="w-4 h-4" />
