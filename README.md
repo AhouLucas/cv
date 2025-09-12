@@ -1,5 +1,9 @@
 # Welcome to your Lovable project
 
+# IMPORTANT POUR TOI LUCAS DU FUTUR
+Fais tes changements sur main puis fais `npm run deploy`. Ça va push les changements et build sur la branche `gh-pages` qui est la branche à partir de laquelle tu déploies ton site.
+Tu peux ensuite push les changements sur `main`.
+
 ## Project info
 
 **URL**: https://lovable.dev/projects/bb8f5345-553d-428a-8315-d13e3b183ba4
