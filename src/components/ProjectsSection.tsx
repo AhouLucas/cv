@@ -1,4 +1,4 @@
-import { ExternalLink, Github } from 'lucide-react';
+import { ExternalLink, Github, Code } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
@@ -40,7 +40,8 @@ export const ProjectsSection = () => {
   return (
     <section className="bg-gradient-surface rounded-lg p-8 shadow-card border border-resume-border">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold text-resume-text-primary border-b border-resume-border pb-2">
+        <h2 className="text-2xl font-bold text-resume-text-primary border-b border-resume-border pb-2 flex items-center gap-3">
+          <Code className="w-6 h-6 text-resume-accent" />
           Featured Projects
         </h2>
         <Button 

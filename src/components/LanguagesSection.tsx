@@ -31,10 +31,13 @@ const getLevelWidth = (level: string) => {
   }
 };
 
+import { Globe } from 'lucide-react';
+
 export const LanguagesSection = () => {
   return (
     <section className="bg-gradient-surface rounded-lg p-8 shadow-card border border-resume-border">
-      <h2 className="text-2xl font-bold text-resume-text-primary mb-6 border-b border-resume-border pb-2">
+      <h2 className="text-2xl font-bold text-resume-text-primary mb-6 border-b border-resume-border pb-2 flex items-center gap-3">
+        <Globe className="w-6 h-6 text-resume-accent" />
         Languages
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
