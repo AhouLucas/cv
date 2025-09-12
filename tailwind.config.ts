@@ -57,6 +57,29 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        /* Resume theme colors */
+        resume: {
+          bg: "hsl(var(--resume-bg))",
+          surface: "hsl(var(--resume-surface))",
+          "surface-hover": "hsl(var(--resume-surface-hover))",
+          border: "hsl(var(--resume-border))",
+          "text-primary": "hsl(var(--resume-text-primary))",
+          "text-secondary": "hsl(var(--resume-text-secondary))",
+          accent: "hsl(var(--resume-accent))",
+          "accent-soft": "hsl(var(--resume-accent-soft))",
+        },
+      },
+      backgroundImage: {
+        "gradient-primary": "var(--gradient-primary)",
+        "gradient-surface": "var(--gradient-surface)",
+      },
+      boxShadow: {
+        card: "var(--shadow-card)",
+        hover: "var(--shadow-hover)",
+      },
+      transitionTimingFunction: {
+        smooth: "var(--transition-smooth)",
+        bounce: "var(--transition-bounce)",
       },
       borderRadius: {
         lg: "var(--radius)",
