@@ -156,7 +156,7 @@ export const SkillsSection = () => {
           {otherSkills.map((skill, index) => (
             <span 
               key={index}
-              className="bg-resume-accent-soft text-resume-accent px-3 py-1 rounded-full text-sm font-medium border border-resume-accent/20"
+              className="bg-resume-accent-soft text-resume-accent px-3 py-1 rounded-full text-sm font-medium border border-resume-accent/20 hover:bg-resume-accent hover:text-white transition-default cursor-default"
             >
               {skill}
             </span>
