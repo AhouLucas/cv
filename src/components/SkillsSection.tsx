@@ -48,7 +48,7 @@ const programmingLanguages: ProgrammingLanguage[] = [
 ];
 
 const otherSkills = [
-  "Version Control (Git)", "Docker", "SQLite", "Python Packages (NumPy, SciPy, Pandas, Matplotlib)",
+  "Docker", "Version Control (Git)", "SQLite", "Python Packages (NumPy, SciPy, Pandas, Matplotlib)",
 ];
 
 const getLevelColor = (level: string) => {

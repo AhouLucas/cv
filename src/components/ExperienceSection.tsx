@@ -16,7 +16,7 @@ const experiences: ExperienceItem[] = [
     title: "Teaching Staff",
     company: "UCLouvain",
     dateRange: "Sep 2024 - Jan 2025",
-    description: "Supervised exercice sessions for the linear algebra course for engineering students at École Polytechnique de Louvain"
+    description: "Supervised exercise sessions for the linear algebra course for engineering students at École Polytechnique de Louvain"
   },
   {
     title: "Research Intern",
@@ -27,7 +27,7 @@ const experiences: ExperienceItem[] = [
   {
     title: "Teaching Staff",
     company: "UCLouvain",
-    dateRange: "Jun 2023",
+    dateRange: "Jun 2023 & Jun 2024",
     description: "Supervised preparatory sessions for high school students aiming to pass the engineering admission exam"
   }
 ];
