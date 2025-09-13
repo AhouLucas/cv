@@ -44,18 +44,19 @@ const projects: Project[] = [
 export const ProjectsSection = () => {
   return (
     <section className="bg-gradient-surface rounded-lg p-8 shadow-card border border-resume-border">
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 gap-4">
         <h2 className="text-2xl font-bold text-resume-text-primary border-b border-resume-border pb-2 flex items-center gap-3">
           <Code className="w-6 h-6 text-resume-accent" />
           Featured Projects
         </h2>
         <Button 
           variant="outline" 
-          className="flex border-resume-accent text-resume-accent hover:bg-resume-accent hover:text-white transition-default"
+          className="flex items-center justify-center border-resume-accent text-resume-accent hover:bg-resume-accent hover:text-white transition-default w-full sm:w-auto"
           onClick={() => window.open('https://github.com/AhouLucas', '_blank')}
         >
           <Github className="w-4 h-4 mr-2" />
-          View All Repositories
+          <span className="hidden xs:inline">View All Repositories</span>
+          <span className="xs:hidden">Repositories</span>
         </Button>
       </div>
 
