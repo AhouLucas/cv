@@ -16,7 +16,10 @@ const Resume = () => {
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <ExperienceSection />
-          <EducationSection />
+          <div className="grid grid-rows-1 gap-8 h-full">
+              <EducationSection />
+              <LanguagesSection />
+          </div>
         </div>
         
         <SkillsSection />
@@ -25,8 +28,6 @@ const Resume = () => {
           <AwardsSection />
           <ProjectsSection />
         </div>
-
-        <LanguagesSection />
         
       </div>
     </div>
