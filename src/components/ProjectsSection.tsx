@@ -51,7 +51,7 @@ export const ProjectsSection = () => {
         </h2>
         <Button 
           variant="outline" 
-          className="border-resume-accent text-resume-accent hover:bg-resume-accent hover:text-white transition-default"
+          className="flex border-resume-accent text-resume-accent hover:bg-resume-accent hover:text-white transition-default"
           onClick={() => window.open('https://github.com/AhouLucas', '_blank')}
         >
           <Github className="w-4 h-4 mr-2" />
