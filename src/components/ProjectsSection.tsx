@@ -51,7 +51,7 @@ export const ProjectsSection = () => {
         </h2>
         <Button 
           variant="outline" 
-          className="border-resume-accent text-resume-accent hover:bg-resume-accent hover:text-white transition-smooth"
+          className="border-resume-accent text-resume-accent hover:bg-resume-accent hover:text-white transition-default"
           onClick={() => window.open('https://github.com/AhouLucas', '_blank')}
         >
           <Github className="w-4 h-4 mr-2" />
@@ -63,16 +63,16 @@ export const ProjectsSection = () => {
         {projects.map((project, index) => (
           <Card 
             key={index}
-            className="bg-resume-surface border-resume-border hover:bg-resume-surface-hover hover:shadow-hover transition-smooth cursor-pointer group"
+            className="bg-resume-surface border-resume-border hover:bg-resume-surface-hover hover:shadow-hover transition-default cursor-pointer group"
             onClick={() => window.open(project.githubUrl, '_blank')}
           >
             <CardHeader>
-              <CardTitle className="flex items-center justify-between text-resume-text-primary group-hover:text-resume-accent transition-smooth">
+              <CardTitle className="flex items-center justify-between text-resume-text-primary group-hover:text-resume-accent transition-default">
                 <span className="flex items-center">
                   {project.icon && <project.icon className="w-6 h-6 mr-2" />}
                   {project.title}
                 </span>
-                <ExternalLink className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-smooth" />
+                <ExternalLink className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-default" />
               </CardTitle>
               <CardDescription className="text-resume-text-secondary">
                 {project.description}
