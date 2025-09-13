@@ -16,14 +16,14 @@ const education: EducationItem[] = [
     degree: "Bachelor of Engineering",
     institution: "UCLouvain",
     dateRange: "2022 - 2025",
-    description: "Completed a bachelor of engineering with majors in Computer Science and Applied Mathematics"
+    description: "Completed a bachelor of engineering with majors in Applied Mathematics and Computer Science"
   },
   {
     degree: "High School",
     institution: "Lycée Martin V",
     dateRange: "2016 - 2022",
-    description: "Completed high school with majors in Science and Mathematics"
-  }
+    description: "Completed high school with majors in Mathematics and Science"
+  },
 ];
 
 import { GraduationCap } from 'lucide-react';
