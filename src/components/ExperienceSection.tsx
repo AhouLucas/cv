@@ -27,7 +27,7 @@ const experiences: ExperienceItem[] = [
   {
     title: "Teaching Staff",
     company: "UCLouvain",
-    dateRange: "Jun 2023",
+    dateRange: "Jun 2023 & Jun 2024",
     description: "Supervised preparatory sessions for high school students aiming to pass the engineering admission exam"
   }
 ];
