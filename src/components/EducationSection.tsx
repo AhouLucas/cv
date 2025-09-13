@@ -7,19 +7,19 @@ interface EducationItem {
 
 const education: EducationItem[] = [
   {
-    degree: "Master of Engineering",
+    degree: "MEng in Applied Mathematics",
     institution: "UCLouvain",
     dateRange: "2025 - Present",
     description: "Currently pursuing a master's degree in Applied Mathematics at UCLouvain"
   },
   {
-    degree: "Bachelor of Engineering",
+    degree: "BEng, Majors in Applied Mathematics and Computer Science",
     institution: "UCLouvain",
     dateRange: "2022 - 2025",
     description: "Completed a bachelor of engineering with majors in Applied Mathematics and Computer Science"
   },
   {
-    degree: "High School",
+    degree: "High School Diploma",
     institution: "Lycée Martin V",
     dateRange: "2016 - 2022",
     description: "Completed high school with majors in Mathematics and Science"
