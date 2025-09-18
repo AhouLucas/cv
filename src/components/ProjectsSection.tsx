@@ -44,18 +44,19 @@ const projects: Project[] = [
 export const ProjectsSection = () => {
   return (
     <section className="bg-gradient-surface rounded-lg p-8 shadow-card border border-resume-border">
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 gap-4">
         <h2 className="text-2xl font-bold text-resume-text-primary border-b border-resume-border pb-2 flex items-center gap-3">
           <Code className="w-6 h-6 text-resume-accent" />
           Featured Projects
         </h2>
         <Button 
           variant="outline" 
-          className="border-resume-accent text-resume-accent hover:bg-resume-accent hover:text-white transition-smooth"
+          className="flex items-center justify-center border-resume-accent text-resume-accent hover:bg-resume-accent hover:text-white transition-default w-full sm:w-auto"
           onClick={() => window.open('https://github.com/AhouLucas', '_blank')}
         >
           <Github className="w-4 h-4 mr-2" />
-          View All Repositories
+          <span className="hidden xs:inline">View All Repositories</span>
+          <span className="xs:hidden">Repositories</span>
         </Button>
       </div>
 
@@ -63,16 +64,16 @@ export const ProjectsSection = () => {
         {projects.map((project, index) => (
           <Card 
             key={index}
-            className="bg-resume-surface border-resume-border hover:bg-resume-surface-hover hover:shadow-hover transition-smooth cursor-pointer group"
+            className="bg-resume-surface border-resume-border hover:bg-resume-surface-hover hover:shadow-hover transition-default cursor-pointer group"
             onClick={() => window.open(project.githubUrl, '_blank')}
           >
             <CardHeader>
-              <CardTitle className="flex items-center justify-between text-resume-text-primary group-hover:text-resume-accent transition-smooth">
+              <CardTitle className="flex items-center justify-between text-resume-text-primary group-hover:text-resume-accent transition-default">
                 <span className="flex items-center">
                   {project.icon && <project.icon className="w-6 h-6 mr-2" />}
                   {project.title}
                 </span>
-                <ExternalLink className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-smooth" />
+                <ExternalLink className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-default" />
               </CardTitle>
               <CardDescription className="text-resume-text-secondary">
                 {project.description}

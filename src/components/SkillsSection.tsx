@@ -88,7 +88,7 @@ export const SkillsSection = () => {
           {areasOfInterest.map((area, index) => (
             <Card 
               key={index} 
-              className="bg-resume-surface border-resume-border hover:bg-resume-surface-hover transition-smooth cursor-pointer"
+              className="bg-resume-surface border-resume-border hover:bg-resume-surface-hover hover:shadow-hover transition-default cursor-pointer"
               onClick={() => toggleCard(index)}
             >
               <CardHeader className="pb-3">
@@ -123,7 +123,7 @@ export const SkillsSection = () => {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {programmingLanguages.map((lang, index) => (
             <div key={index} className="text-center">
-              <div className="bg-resume-surface border border-resume-border rounded-lg p-4 hover:bg-resume-surface-hover transition-smooth">
+              <div className="bg-resume-surface border border-resume-border rounded-lg p-4 hover:bg-resume-surface-hover hover:shadow-hover transition-default">
                 <div className="w-8 h-8 mx-auto mb-2 flex items-center justify-center">
                   <img 
                     src={lang.iconPath} 
@@ -156,7 +156,7 @@ export const SkillsSection = () => {
           {otherSkills.map((skill, index) => (
             <span 
               key={index}
-              className="bg-resume-accent-soft text-resume-accent px-3 py-1 rounded-full text-sm font-medium border border-resume-accent/20"
+              className="bg-resume-accent-soft text-resume-accent px-3 py-1 rounded-full text-sm font-medium border border-resume-accent/20 hover:bg-resume-accent hover:text-white transition-default cursor-default"
             >
               {skill}
             </span>

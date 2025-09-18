@@ -3,6 +3,11 @@
 @tailwind utilities;
 
 /* Dark Resume Design System - Professional & Modern */
+@layer utilities {
+  .transition-default {
+    @apply transition-all duration-300 ease-in-out;
+  }
+}
 
 @layer base {
   :root {

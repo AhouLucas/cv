@@ -67,7 +67,7 @@ export const ResumeHeader = () => {
           <div className="flex justify-end">
             <Button 
               variant="outline" 
-              className="border-resume-accent text-resume-accent hover:bg-resume-accent hover:text-white transition-smooth"
+              className="border-resume-accent text-resume-accent hover:bg-resume-accent hover:text-white transition-default"
               onClick={() => {
                 window.open(pdfResume, '_blank');
               }}
