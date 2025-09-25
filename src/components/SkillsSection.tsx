@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { ChevronDown, ChevronUp, Settings, Wrench } from 'lucide-react';
+import { Wrench } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import PythonImage from '@/assets/icons/languages/python.svg';
 import CImage from '@/assets/icons/languages/c.svg';
 import JavaImage from '@/assets/icons/languages/java.svg';
@@ -62,17 +62,6 @@ const getLevelColor = (level: string) => {
 };
 
 export const SkillsSection = () => {
-  const [expandedCards, setExpandedCards] = useState<Set<number>>(new Set());
-
-  const toggleCard = (index: number) => {
-    const newExpanded = new Set(expandedCards);
-    if (newExpanded.has(index)) {
-      newExpanded.delete(index);
-    } else {
-      newExpanded.add(index);
-    }
-    setExpandedCards(newExpanded);
-  };
 
   return (
     <section className="bg-gradient-surface rounded-lg p-8 shadow-card border border-resume-border">
@@ -88,30 +77,27 @@ export const SkillsSection = () => {
           {areasOfInterest.map((area, index) => (
             <Card 
               key={index} 
-              className="bg-resume-surface border-resume-border hover:bg-resume-surface-hover hover:shadow-hover transition-default cursor-pointer"
-              onClick={() => toggleCard(index)}
+              className="bg-resume-surface border-resume-border hover:bg-resume-surface-hover hover:shadow-hover transition-smooth"
             >
-              <CardHeader className="pb-3">
-                <CardTitle className="flex items-center justify-between text-resume-text-primary text-lg">
-                  {area.name}
-                  {expandedCards.has(index) ? 
-                    <ChevronUp className="w-5 h-5 text-resume-accent" /> : 
-                    <ChevronDown className="w-5 h-5 text-resume-accent" />
-                  }
-                </CardTitle>
-              </CardHeader>
-              {expandedCards.has(index) && (
-                <CardContent className="pt-0">
-                  <p className="text-sm text-resume-text-secondary mb-2">Relevant Courses:</p>
-                  <ul className="space-y-2 list-disc pl-4 marker:text-resume-accent">
-                    {area.courses.map((course, courseIndex) => (
-                      <li key={courseIndex} className="text-sm text-resume-text-secondary">
-                        {course}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              )}
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value={`item-${index}`} className="border-none">
+                  <AccordionTrigger className="px-6 pt-6 pb-3 hover:no-underline">
+                    <span className="text-resume-text-primary text-lg font-semibold text-left">
+                      {area.name}
+                    </span>
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 pb-6 pt-0">
+                    <p className="text-sm text-resume-text-secondary mb-2">Relevant Courses:</p>
+                    <ul className="space-y-2 list-disc pl-4 marker:text-resume-accent">
+                      {area.courses.map((course, courseIndex) => (
+                        <li key={courseIndex} className="text-sm text-resume-text-secondary">
+                          {course}
+                        </li>
+                      ))}
+                    </ul>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
             </Card>
           ))}
         </div>
