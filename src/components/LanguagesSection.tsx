@@ -6,15 +6,15 @@ import NlImage from '@/assets/icons/flags/nl.svg';
 
 interface Language {
   name: string;
-  level: "A2" | "B1" | "B2" | "C1" | "Native";
+  level: "Beginner" | "A2" | "B1" | "Intermediate" | "B2" | "C1" | "Native";
   flagPath: string; // Changed from 'flag' to 'flagPath'
 }
 
 const languages: Language[] = [
   { name: "French", level: "Native", flagPath: FrImage },
   { name: "English", level: "C1", flagPath: UsImage },
-  { name: "Aramaic", level: "B2", flagPath:  AramaicImage},
-  { name: "Dutch", level: "A2", flagPath: NlImage },
+  { name: "Aramaic", level: "Intermediate", flagPath:  AramaicImage},
+  { name: "Dutch", level: "Beginner", flagPath: NlImage },
 ];
 
 const getLevelColor = (level: string) => {
@@ -23,8 +23,10 @@ const getLevelColor = (level: string) => {
    case "C2": return 'bg-orange-400';
    case 'C1': return 'bg-orange-400';
    case 'B2': return 'bg-yellow-400';
+   case "Intermediate": return 'bg-yellow-400';
    case 'B1': return 'bg-yellow-400';
    case 'A2': return 'bg-green-400';
+   case 'Beginner': return 'bg-green-400';
    default: return 'bg-gray-400';
   }
 };
@@ -34,8 +36,10 @@ const getLevelWidth = (level: string) => {
     case 'Native': return 'w-full';
     case 'C1': return 'w-4/5';
     case 'B2': return 'w-3/5';
+    case 'Intermediate': return 'w-3/5';
     case 'B1': return 'w-2/5';
     case 'A2': return 'w-1/5';
+    case 'Beginner': return 'w-1/5';
     default: return 'w-0';
   }
 };
