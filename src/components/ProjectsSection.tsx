@@ -1,4 +1,5 @@
-import { ExternalLink, Github, Code, ShieldCheck, Bot, Gamepad, Cpu } from 'lucide-react';
+import { ExternalLink, Code, ShieldCheck, Bot, Gamepad, Cpu, Gpu} from 'lucide-react';
+import { FaGithub } from 'react-icons/fa';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
@@ -11,6 +12,13 @@ interface Project {
 }
 
 const projects: Project[] = [
+  {
+    title: "LBVH GPU",
+    icon: Gpu,
+    description: "GPU-accelerated LBVH tree construction for fast particle collision detection",
+    technologies: ["OpenCL", "C", "Python Wrapper"],
+    githubUrl: "https://github.com/AhouLucas/LBVH-GPU"
+  },
   {
     title: "Scam Detection",
     icon: ShieldCheck,
@@ -54,7 +62,7 @@ export const ProjectsSection = () => {
           className="flex items-center justify-center border-resume-accent text-resume-accent hover:bg-resume-accent hover:text-white transition-default w-full sm:w-auto"
           onClick={() => window.open('https://github.com/AhouLucas', '_blank')}
         >
-          <Github className="w-4 h-4 mr-2" />
+          <FaGithub className="w-4 h-4 mr-2" />
           <span className="hidden xs:inline">View All Repositories</span>
           <span className="xs:hidden">Repositories</span>
         </Button>

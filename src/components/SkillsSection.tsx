@@ -77,7 +77,7 @@ export const SkillsSection = () => {
           {areasOfInterest.map((area, index) => (
             <Card 
               key={index} 
-              className="bg-resume-surface border-resume-border hover:bg-resume-surface-hover hover:shadow-hover transition-smooth"
+              className="bg-resume-surface border-resume-border hover:bg-resume-surface-hover hover:shadow-hover transition-default"
             >
               <Accordion type="single" collapsible className="w-full">
                 <AccordionItem value={`item-${index}`} className="border-none">

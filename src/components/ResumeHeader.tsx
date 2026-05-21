@@ -1,4 +1,5 @@
-import { Mail, Phone, MapPin, Github, Linkedin, Download, FileText } from 'lucide-react';
+import { Mail, Phone, MapPin, Download, FileText } from 'lucide-react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { Button } from '@/components/ui/button';
 import profilePhoto from '@/assets/profile-photo.jpg';
 import pdfResume from '@/assets/latex/resume.pdf';
@@ -8,11 +9,14 @@ export const ResumeHeader = () => {
     <header className="bg-gradient-surface rounded-lg p-8 shadow-card border border-resume-border">
       <div className="flex flex-col md:flex-row gap-8 items-start">
         {/* Profile Photo */}
-        <div className="flex-shrink-0">
+        <div className="flex-shrink-0 w-48 h-48 rounded-full  border-4 border-resume-accent shadow-hover overflow-hidden">
           <img
             src={profilePhoto}
             alt="Professional headshot"
-            className="w-36 h-36 rounded-full object-cover border-4 border-resume-accent shadow-hover"
+            fetchPriority="high"
+            loading="eager"
+            onLoad={(e) => (e.currentTarget.style.opacity = '1')}
+            className="w-full h-full object-cover opacity-0 transition-opacity duration-1000"
           />
         </div>
 
@@ -37,12 +41,8 @@ export const ResumeHeader = () => {
               <Mail className="w-4 h-4 text-resume-accent" />
               <span>ahou.lucas@gmail.com</span>
             </div>
-            <div className="flex items-center gap-3 text-resume-text-secondary">
-              <Phone className="w-4 h-4 text-resume-accent" />
-              <span>+32 489 68 41 18</span>
-            </div>
             <div className="flex items-center gap-3">
-              <Github className="w-4 h-4 text-resume-accent" />
+              <FaGithub className="w-4 h-4 text-resume-accent" />
               <a 
                 href="https://github.com/AhouLucas" 
                 className="text-resume-text-secondary hover:text-resume-accent transition-smooth"
@@ -52,7 +52,7 @@ export const ResumeHeader = () => {
               </a>
             </div>
             <div className="flex items-center gap-3">
-              <Linkedin className="w-4 h-4 text-resume-accent" />
+              <FaLinkedin className="w-4 h-4 text-resume-accent" />
               <a 
                 href="https://www.linkedin.com/in/lucas-ahou-a345592a0/" 
                 className="text-resume-text-secondary hover:text-resume-accent transition-smooth"
