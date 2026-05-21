@@ -26,29 +26,29 @@ const areasOfInterest: AreaOfInterest[] = [
   },
   {
     name: "Mathematical Modelling",
-    courses: ["Optimization", "Linear Control", "Graph Theory", "Numerical Methods", "Stochastic Processes", "PDEs"]
+    courses: ["Models in Neuroscience", "Physical Systems Modelling", "Optimization", "Linear Control", "Graph Theory", "Stochastic Processes", "PDEs"]
   },
   {
     name: "Algorithms & Data Structures",
-    courses: ["Algorithms, Data Structures & Complexity"]
+    courses: ["Algorithms, Data Structures & Complexity", "Numerical Methods"]
   },
   {
     name: "Low level Programming",
-    courses: ["Computer Systems", "Efficient Programming in C"]
+    courses: ["GPU Programming in C++", "Computer Systems", "Efficient Programming in C"]
   }
 ];
 
 const programmingLanguages: ProgrammingLanguage[] = [
   { name: "Python", level: "Fluent", iconPath: PythonImage },
-  { name: "C", level: "Fluent", iconPath: CImage },
-  { name: "Java", level: "Advanced", iconPath: JavaImage },
-  { name: "Rust", level: "Intermediate", iconPath: RustImage },
-  { name: "TypeScript", level: "Intermediate", iconPath: TypeScriptImage },
+  { name: "C/C++", level: "Fluent", iconPath: CImage },
+  { name: "Java", level: "Intermediate", iconPath: JavaImage },
+  { name: "Rust", level: "Beginner", iconPath: RustImage },
+  { name: "TypeScript", level: "Beginner", iconPath: TypeScriptImage },
   { name: "Golang", level: "Beginner", iconPath: GolangImage },
 ];
 
 const otherSkills = [
-  "Docker", "Version Control (Git)", "SQLite", "Python Packages (NumPy, SciPy, Pandas, Matplotlib)",
+  "OpenCL", "Docker", "Version Control (Git)", "SQLite", "Python Packages (NumPy, SciPy, Pandas, Matplotlib)",
 ];
 
 const getLevelColor = (level: string) => {
