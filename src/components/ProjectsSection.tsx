@@ -81,7 +81,7 @@ export const ProjectsSection = () => {
                   {project.icon && <project.icon className="w-6 h-6 mr-2" />}
                   {project.title}
                 </span>
-                <ExternalLink className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-default" />
+                <ExternalLink className="w-5 h-5 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-default" />
               </CardTitle>
               <CardDescription className="text-resume-text-secondary">
                 {project.description}
