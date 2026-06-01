@@ -12,7 +12,7 @@ const Resume = () => {
   return (
     <div className="min-h-screen bg-resume-bg relative">
       {/* Particles as background */}
-      <div className="absolute top-0 left-0 w-full h-full z-0" style={{ minHeight: '100vh' }}>
+      <div className="absolute top-0 left-0 w-full z-0">
         <Particles
           particleColors={['hsl(215, 20%, 65%)', 'hsl(270, 35%, 65%)']}
           particleCount={200}

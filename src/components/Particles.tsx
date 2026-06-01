@@ -21,11 +21,9 @@ export const Particles = ({
 
     // Set canvas size
     const resizeCanvas = () => {
-      const parent = canvas.parentElement;
-      if (parent) {
-        canvas.width = parent.offsetWidth;
-        canvas.height = Math.max(parent.offsetHeight, window.innerHeight);
-      }
+      canvas.width = window.innerWidth;
+      canvas.height = document.documentElement.scrollHeight;
+      canvas.style.height = `${canvas.height}px`;
     };
     resizeCanvas();
 
@@ -126,7 +124,7 @@ export const Particles = ({
   return (
     <canvas
       ref={canvasRef}
-      className="w-full h-full"
+      className="w-full"
       style={{ 
         background: 'transparent',
         pointerEvents: 'none'
