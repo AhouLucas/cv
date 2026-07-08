@@ -7,6 +7,12 @@ interface EducationItem {
 
 const education: EducationItem[] = [
   {
+    degree: "Erasmus+ Exchange Program",
+    institution: "KTH Royal Institute of Technology",
+    dateRange: "Aug 2026 - Jan 2027",
+    description: "Participating in the Erasmus+ exchange program at KTH Royal Institute of Technology in Stockholm, Sweden"
+  },
+  {
     degree: "MEng in Applied Mathematics",
     institution: "UCLouvain",
     dateRange: "2025 - Present",

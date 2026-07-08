@@ -1,4 +1,4 @@
-import { ExternalLink, Code, ShieldCheck, Bot, Gamepad, Cpu, Gpu} from 'lucide-react';
+import { ExternalLink, Code, ShieldCheck, Bot, Gamepad, Cpu, Gpu, Brain} from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -12,6 +12,13 @@ interface Project {
 }
 
 const projects: Project[] = [
+  {
+    title: "PETSurfer Pipeline",
+    icon: Brain,
+    description: "Automatization of PETSurfer's pipeline in the context of PET scans and biomarkers analysis for Alzheimer's disease",
+    technologies: ["Python", "TUI", "PETSurfer", "Neuroscience"],
+    githubUrl: "https://petsurfer-pipeline.readthedocs.io"
+  },
   {
     title: "LBVH GPU",
     icon: Gpu,
@@ -78,7 +85,7 @@ export const ProjectsSection = () => {
             <CardHeader>
               <CardTitle className="flex items-center justify-between text-resume-text-primary group-hover:text-resume-accent transition-default">
                 <span className="flex items-center">
-                  {project.icon && <project.icon className="w-6 h-6 mr-2" />}
+                  {project.icon && <project.icon className="w-6 h-6 mr-2 flex-shrink-0" />}
                   {project.title}
                 </span>
                 <ExternalLink className="w-5 h-5 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-default" />

@@ -7,6 +7,15 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
+    title: "Summer intern",
+    company: "IoNS - UCLouvain",
+    dateRange: "Jun 2026 - Jul 2026",
+    description: [
+      "Automatization of PETSurfer's pipeline in the context of PET scans and biomarkers analysis for Alzheimer's disease",
+      "Developped a Python script and a TUI tool to facilitate the use of PETSurfer's pipeline for researchers",
+    ]
+  },
+  {
     title: "Summer Intern",
     company: "N-SIDE S.A.",
     dateRange: "Jul 2025 - Aug 2025",
@@ -22,7 +31,7 @@ const experiences: ExperienceItem[] = [
   },
   {
     title: "Research Intern",
-    company: "ICTEAM",
+    company: "ICTEAM - UCLouvain",
     dateRange: "Jul 2024 - Aug 2024",
     description: ["Worked on the development of a Python package for an optimization method recommendation algorithm in the ICTEAM with Pr. François Glineur and Dr. Sofiane Tanji"]
   },

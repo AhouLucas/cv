@@ -8,8 +8,9 @@ export const AboutSection = () => {
         About Me
       </h2>
       <p className="text-resume-text-secondary leading-relaxed text-lg">
-      Engineering student with a Bachelor in Applied Mathematics and Computer Science, passionate about programming and problem-solving. 
-      With strong analytical skills demonstrated through competitive hackathons and research projects, I am currently expanding my expertise through a master’s degree in Applied Mathematics.
+      Engineering student with a Bachelor in Applied Mathematics and Computer Science, with a growing interest in applying analytical and computational methods in the field of neuroscience — a direction I hope to continue pursuing further. 
+      <br />
+      My master's thesis explores the mathematical modeling of reaching control and adaptation in humans, combining theoretical and experimental approaches.
       </p>
     </section>
   );
