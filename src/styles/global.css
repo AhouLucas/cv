@@ -28,10 +28,6 @@
   body { -webkit-font-smoothing: antialiased; }
 }
 
-/* Profile photo lightbox */
-#profile-photo-trigger,
-#profile-photo-trigger img { cursor: zoom-in; }
-
 /* details/summary accordion */
 summary::-webkit-details-marker { display: none; }
 summary::marker { display: none; }

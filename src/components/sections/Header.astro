@@ -5,21 +5,10 @@
   <div class="flex flex-col md:flex-row gap-8 items-start">
 
     <!-- Profile photo -->
-    <div class="flex-shrink-0 w-48 h-48 rounded-full border-4 border-cv-accent shadow-hover overflow-hidden"
-         style="cursor: pointer;" id="profile-photo-trigger">
-      <img src="/profile-photo.jpg" alt="Lucas Ahou"
+    <div class="flex-shrink-0 w-48 h-48 rounded-full border-4 border-cv-accent shadow-hover overflow-hidden">
+      <img src="/profile-photo.webp" alt="Lucas Ahou"
             id="profile-img"
-            style="cursor: pointer;"
-            class="w-full h-full object-cover opacity-100 transition-opacity duration-1000" />
-    </div>
-
-    <!-- Lightbox overlay -->
-    <div id="profile-lightbox"
-         class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm
-                opacity-0 pointer-events-none transition-opacity duration-300">
-      <img src="/profile-photo.jpg" alt="Lucas Ahou"
-           class="max-w-[90vw] max-h-[90vh] rounded-2xl shadow-2xl border-4 border-cv-accent
-                  scale-90 transition-transform duration-300" id="lightbox-img" />
+            class="w-full h-full object-cover" />
     </div>
 
     <!-- Name + contact -->
@@ -80,29 +69,3 @@
     </div>
   </div>
 </header>
-
-<script is:inline>
-(function () {
-  var trigger  = document.getElementById('profile-photo-trigger');
-  var lightbox = document.getElementById('profile-lightbox');
-  var img      = document.getElementById('lightbox-img');
-
-  trigger.style.setProperty('cursor', 'pointer', 'important');
-  trigger.querySelector('img').style.setProperty('cursor', 'pointer', 'important');
-
-  function open() {
-    lightbox.style.opacity = '1';
-    lightbox.style.pointerEvents = 'auto';
-    img.style.transform = 'scale(1)';
-  }
-  function close() {
-    lightbox.style.opacity = '0';
-    lightbox.style.pointerEvents = 'none';
-    img.style.transform = 'scale(0.9)';
-  }
-
-  trigger.addEventListener('click', open);
-  lightbox.addEventListener('click', close);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-})();
-</script>
