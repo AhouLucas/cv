@@ -1,77 +1,63 @@
-# Welcome to your Lovable project
+# cv.lucasahou.com
 
-# IMPORTANT POUR TOI LUCAS DU FUTUR
-Fais tes changements sur main puis fais `npm run deploy`. Ça va push les changements et build sur la branche `gh-pages` qui est la branche à partir de laquelle tu déploies ton site.
-Tu peux ensuite push les changements sur `main`.
+Personal resume website for Lucas Ahou, hosted at [cv.lucasahou.com](https://cv.lucasahou.com).
 
-## Project info
+## Stack
 
-**URL**: https://lovable.dev/projects/bb8f5345-553d-428a-8315-d13e3b183ba4
+- **[Astro](https://astro.build)** — static site generator; builds to pure HTML with zero client JS by default
+- **[Tailwind CSS v4](https://tailwindcss.com)** — utility-first styling via the Vite plugin
+- **GitHub Pages** — hosting, deployed automatically via GitHub Actions on every push to `main`
 
-## How can I edit this code?
+## Repo structure
 
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/bb8f5345-553d-428a-8315-d13e3b183ba4) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```
+/
+├── latex/              # LaTeX source for the resume (resume.tex, resume.pdf, etc.)
+├── public/
+│   ├── CNAME           # Custom domain (cv.lucasahou.com)
+│   ├── favicon.ico
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   └── resume.pdf      # PDF served at /resume.pdf (add when ready)
+├── src/
+│   ├── pages/
+│   │   └── index.astro # The single resume page
+│   └── styles/
+│       └── global.css  # Tailwind import + global styles
+├── astro.config.mjs    # Astro config (site URL, Tailwind plugin)
+└── .github/workflows/
+    └── deploy.yml      # CI/CD: build → deploy to GitHub Pages
 ```
 
-**Edit a file directly in GitHub**
+## Local development
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```sh
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # build to ./dist/
+npm run preview    # preview the build locally
+```
 
-**Use GitHub Codespaces**
+## Updating the resume
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+**Edit content** — modify `src/pages/index.astro`. The page is plain Astro/HTML with Tailwind classes; no framework or router involved.
 
-## What technologies are used for this project?
+**Update the PDF** — replace `public/resume.pdf`. It will be served at `https://cv.lucasahou.com/resume.pdf`.
 
-This project is built with:
+**Update the LaTeX source** — edit `latex/resume.tex`, then recompile and copy the output PDF to `public/resume.pdf`.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Deployment
 
-## How can I deploy this project?
+Pushing to `main` triggers the GitHub Actions workflow (`.github/workflows/deploy.yml`), which:
+1. Installs dependencies (`npm ci`)
+2. Builds the site (`npm run build` → `./dist/`)
+3. Deploys `./dist/` to GitHub Pages
 
-Simply open [Lovable](https://lovable.dev/projects/bb8f5345-553d-428a-8315-d13e3b183ba4) and click on Share -> Publish.
+GitHub Pages is configured to use the **GitHub Actions** source (repo Settings → Pages). The custom domain is set via `public/CNAME`.
 
-## Can I connect a custom domain to my Lovable project?
+## SEO
 
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+- `<link rel="canonical">` and OpenGraph tags are in `src/pages/index.astro`
+- `public/sitemap.xml` lists the single homepage URL (no `#` fragment — Astro uses real URLs)
+- `public/robots.txt` allows all crawlers and references the sitemap
+- After deploying a new version, go to [Google Search Console](https://search.google.com/search-console) → URL Inspection → Request Indexing

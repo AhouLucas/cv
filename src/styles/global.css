@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  /* Resume design tokens — match old site exactly */
+  --color-cv-bg:           hsl(220 13% 9%);
+  --color-cv-surface:      hsl(220 13% 12%);
+  --color-cv-surf-hover:   hsl(220 13% 15%);
+  --color-cv-border:       hsl(220 13% 18%);
+  --color-cv-text:         hsl(210 20% 95%);
+  --color-cv-muted:        hsl(215 20% 65%);
+  --color-cv-accent:       hsl(270 35% 65%);
+
+  --shadow-card:  0 4px 12px hsl(220 13% 5% / 0.4);
+  --shadow-hover: 0 8px 25px hsl(270 35% 65% / 0.15);
+}
+
+@layer utilities {
+  .bg-gradient-surface {
+    background: linear-gradient(135deg, hsl(220 13% 12%), hsl(220 13% 14%));
+  }
+  .transition-default {
+    transition: all 0.3s ease-in-out;
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+}
+
+/* Profile photo lightbox */
+#profile-photo-trigger,
+#profile-photo-trigger img { cursor: zoom-in; }
+
+/* details/summary accordion */
+summary::-webkit-details-marker { display: none; }
+summary::marker { display: none; }
+details[open] .accordion-chevron { transform: rotate(180deg); }
+.accordion-chevron { transition: transform 0.2s ease; }

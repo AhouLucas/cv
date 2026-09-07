@@ -1,0 +1,145 @@
+---
+import '../styles/global.css';
+import Header    from '../components/sections/Header.astro';
+import About     from '../components/sections/About.astro';
+import Experience from '../components/sections/Experience.astro';
+import Education  from '../components/sections/Education.astro';
+import Languages  from '../components/sections/Languages.astro';
+import Skills    from '../components/sections/Skills.astro';
+import Awards    from '../components/sections/Awards.astro';
+import Projects  from '../components/sections/Projects.astro';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Lucas Ahou</title>
+    <meta name="description" content="Professional resume of Lucas Ahou, Engineering student in Applied Mathematics" />
+    <meta name="author" content="Lucas Ahou" />
+    <link rel="canonical" href="https://cv.lucasahou.com/" />
+    <meta property="og:title" content="Lucas Ahou - Engineering Student Resume" />
+    <meta property="og:description" content="Professional resume of Lucas Ahou, Engineering student in Applied Mathematics" />
+    <meta property="og:url" content="https://cv.lucasahou.com/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  </head>
+
+  <body class="bg-cv-bg text-cv-text min-h-screen relative">
+
+    <!-- Particles canvas (fixed to viewport, never adds to scroll height) -->
+    <canvas id="particles-canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none" style="background:transparent"></canvas>
+
+    <!-- Page content -->
+    <div class="relative z-10 max-w-6xl mx-auto p-6 space-y-8">
+
+      <Header />
+
+      <About />
+
+      <!-- Experience | [Education + Languages] -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <Experience />
+        <div class="flex flex-col gap-8 h-full">
+          <Education />
+          <Languages />
+        </div>
+      </div>
+
+      <Skills />
+
+      <!-- Awards | Projects -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <Awards />
+        <Projects />
+      </div>
+
+    </div>
+
+  </body>
+</html>
+
+<!-- Accordion smooth toggle -->
+<script is:inline>
+(function () {
+  document.querySelectorAll('details.area-accordion').forEach(function (details) {
+    var summary = details.querySelector('summary');
+    var body    = details.querySelector('.accordion-body');
+    body.style.transition = 'max-height 0.3s ease';
+
+    summary.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (details.open) {
+        // Closing: animate to 0 then remove open
+        body.style.maxHeight = body.scrollHeight + 'px';
+        body.offsetHeight; // force reflow
+        body.style.maxHeight = '0';
+        body.addEventListener('transitionend', function handler() {
+          details.removeAttribute('open');
+          body.removeEventListener('transitionend', handler);
+        });
+      } else {
+        // Opening: set open, then animate from 0 to full height
+        details.setAttribute('open', '');
+        body.style.maxHeight = body.scrollHeight + 'px';
+        body.addEventListener('transitionend', function handler() {
+          body.style.maxHeight = 'none'; // allow reflow after content changes
+          body.removeEventListener('transitionend', handler);
+        });
+      }
+    });
+  });
+})();
+</script>
+
+<!-- Particles script — exact port of old React Particles component -->
+<script is:inline>
+(function () {
+  const canvas = document.getElementById('particles-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  const COLORS = ['hsl(215, 20%, 65%)', 'hsl(270, 35%, 65%)'];
+  const COUNT  = 200;
+  const SPEED  = 0.2;
+  const BASE_SIZE = 20;
+
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+
+  const particles = Array.from({ length: COUNT }, (_, i) => ({
+    x:     Math.random() * canvas.width,
+    y:     Math.random() * canvas.height,
+    vx:    (Math.random() - 0.5) * SPEED,
+    vy:    (Math.random() - 0.5) * SPEED,
+    size:  Math.random() * BASE_SIZE / 10 + 1,
+    alpha: Math.random() * 0.5 + 0.3,
+    color: COLORS[i % COLORS.length],
+  }));
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0) p.x = canvas.width;
+      if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.y > canvas.height) p.y = 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = p.color.replace('hsl(', 'hsla(').replace(')', `, ${p.alpha})`);
+      ctx.fill();
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  window.addEventListener('resize', () => { resize(); });
+})();
+</script>

@@ -1,0 +1,11 @@
+---
+const { color = "blue" } = Astro.props;
+const textClass = color === "violet" ? "text-violet-400" : "text-blue-400";
+---
+
+<div class="flex items-center gap-4 mb-8">
+  <h2 class={`text-lg font-bold whitespace-nowrap tracking-tight ${textClass}`}>
+    <slot />
+  </h2>
+  <div class="flex-1 h-px bg-gradient-to-r from-slate-700 to-transparent"></div>
+</div>

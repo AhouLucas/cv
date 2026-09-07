@@ -1,0 +1,57 @@
+---
+const education = [
+  {
+    degree: "Erasmus+ Exchange Program",
+    institution: "KTH Royal Institute of Technology",
+    dateRange: "Aug 2026 – Jan 2027",
+    description: "Participating in the Erasmus+ exchange program at KTH Royal Institute of Technology in Stockholm, Sweden",
+  },
+  {
+    degree: "MEng in Applied Mathematics",
+    institution: "UCLouvain",
+    dateRange: "2025 – Present",
+    description: "Currently pursuing a Master's degree in Applied Mathematics at UCLouvain",
+  },
+  {
+    degree: "BEng, Majors in Applied Mathematics and Computer Science",
+    institution: "UCLouvain",
+    dateRange: "2022 – 2025",
+    description: "Completed a bachelor of engineering with majors in Applied Mathematics and Computer Science",
+  },
+  {
+    degree: "High School Diploma",
+    institution: "Lycée Martin V",
+    dateRange: "2016 – 2022",
+    description: "Completed high school with majors in Mathematics and Science",
+  },
+];
+---
+
+<section class="flex-1 flex flex-col bg-gradient-surface rounded-lg p-8 shadow-card border border-cv-border">
+  <h2 class="text-2xl font-bold text-cv-text mb-6 border-b border-cv-border pb-2 flex items-center gap-3">
+    <!-- GraduationCap -->
+    <svg class="w-6 h-6 text-cv-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"/>
+    </svg>
+    Education
+  </h2>
+  <div class="space-y-6">
+    {education.map((edu) => (
+      <div class="relative pl-8 border-l-2 border-cv-accent">
+        <div class="absolute w-4 h-4 bg-cv-accent rounded-full -left-2 top-0"></div>
+        <div class="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-2">
+          <div class="flex-1">
+            <h3 class="text-xl font-semibold text-cv-text">{edu.degree}</h3>
+            <h4 class="text-lg text-cv-accent font-medium">{edu.institution}</h4>
+            <p class="text-cv-muted mt-2 leading-relaxed">{edu.description}</p>
+          </div>
+          <div class="lg:text-right shrink-0">
+            <span class="text-cv-accent font-medium bg-cv-accent/10 px-3 py-1 rounded-full text-sm">
+              {edu.dateRange}
+            </span>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
