@@ -1,20 +1,21 @@
 ---
 const areasOfInterest = [
   {
-    name: "Machine Learning & AI",
-    courses: ["Statistics", "Data Science", "AI", "Stochastic Optimal Control and Reinforcement Learning"],
+    name: "Applied Mathematics",
+    courses: ["Optimization I & II", "High Dimensional Data Analysis & Manifold Optimization", 
+              "Linear Control", "SDEs", "Stochastic Optimal Control", "Topological Data Analysis", "Inverse Problems"],
   },
   {
     name: "Mathematical Modelling",
-    courses: ["Models in Neuroscience", "Physical Systems Modelling", "Optimization", "Linear Control", "Graph Theory", "Stochastic Processes", "PDEs"],
+    courses: ["Models in Neuroscience", "Modelling of Physical Systems", "Modelling of Dynamical Systems", "Stochastic Modelling"],
   },
   {
-    name: "Algorithms & Data Structures",
-    courses: ["Algorithms, Data Structures & Complexity", "Numerical Methods"],
+    name: "Numerical Methods",
+    courses: ["Numerical Methods", "Finite Element Methods", "Numerical Analysis", ],
   },
   {
-    name: "Low level Programming",
-    courses: ["GPU Programming in C++", "Computer Systems", "Efficient Programming in C"],
+    name: "Fast Implementations",
+    courses: ["Distributed Programming", "GPU Programming in C++", "Computer Systems", "Efficient Programming in C"],
   },
 ];
 
@@ -51,11 +52,11 @@ const levelDotColor: Record<string, string> = {
   <!-- Areas of Interest -->
   <div class="mb-8">
     <h3 class="text-xl font-semibold text-cv-text mb-4">Areas of Interest</h3>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
       {areasOfInterest.map((area) => (
         <details class="area-accordion bg-cv-surface border border-cv-border rounded-lg
                         hover:bg-cv-surf-hover hover:shadow-hover transition-default">
-          <summary class="flex items-center justify-between gap-2 px-6 py-5 cursor-pointer select-none">
+          <summary class="flex items-center justify-between gap-2 px-6 py-5 cursor-pointer select-none min-h-[6.5rem]">
             <span class="text-cv-text text-lg font-semibold text-left">{area.name}</span>
             <svg class="accordion-chevron w-4 h-4 text-cv-muted shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7"/>
