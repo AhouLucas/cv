@@ -80,10 +80,10 @@
 #cv-section("About Me")
 
 #cv-onecol[
-  Engineering student with a Bachelor in Applied Mathematics and Computer Science, with a growing interest in applying analytical and computational methods in the field of neuroscience — a direction I hope to continue pursuing further.
+  Engineering student with a Bachelor in Applied Mathematics and Computer Science. I am currently pursuing a Master's degree in Applied Mathematics at UCLouvain, with a growing interest in applying analytical and computational methods in the field of neuroscience — a direction I hope to continue pursuing further.
 
   #v(0.3em)
-  My master's thesis explores the mathematical modeling of adaptation to delay in reaching control tasks, combining theoretical and experimental approaches.
+  My master's thesis, supervised by Pr. Crèvecœur (IoNS/ICTEAM, UCLouvain), investigates how the sensorimotor system adapts reaching control when visual feedback is artificially delayed, building on the lab's optimal feedback control framework for modelling state estimation and control under sensory delay.
 ]
 
 // =============================================================================
@@ -108,15 +108,7 @@
   - Worked on the development of a Python package for an optimization method recommendation algorithm in the ICTEAM with Pr. François Glineur and Dr. Sofiane Tanji
 ]
 
-#cv-twocol("Sept 2024 – Dec 2024")[
-  *UCLouvain*, Teaching Staff
-  - Supervised exercise sessions in _Linear Algebra_
-]
 
-#cv-twocol("June 2023 & June 2024")[
-  *UCLouvain*, Teaching Staff
-  - Supervised preparation sessions for students aiming to pass the engineering entrance exam
-]
 
 // =============================================================================
 // Education
@@ -139,10 +131,6 @@
   - Majors in Computer Science and Applied Mathematics (Average: 16.5/20)
 ]
 
-#cv-twocol("Sept 2016 – June 2022")[
-  *High School*, Lycée Martin V
-  - Majors in Science and Mathematics
-]
 
 // =============================================================================
 // Technical Skills
@@ -169,25 +157,30 @@
   - First place at Europe's biggest stationary hackathon in the cybersecurity task
 ]
 
-#cv-twocol("April 2024")[
-  *Hackathon 24h 3rd edition organized by CECI-BEST*
-  - First place at CECI-BEST's 3rd edition hackathon
+#cv-twocol("2023-2024")[
+  *4× Placements*
+  - 1st and 2nd place at CECI-BEST 24h hackathons (3rd and 2nd editions), 3rd place at CECI-BEST 1st edition and at a Louvain-li-Nux gamejam
 ]
 
-#cv-twocol("March 2024")[
-  *Gamejam organized by Louvain-li-Nux*
-  - Third place at a gamejam organized by Louvain-li-Nux
-]
+// #cv-twocol("April 2024")[
+//   *Hackathon 24h 3rd edition organized by CECI-BEST*
+//   - First place at CECI-BEST's 3rd edition hackathon
+// ]
 
-#cv-twocol("November 2023")[
-  *Hackathon 24h 2nd edition organized by CECI-BEST*
-  - Second place at CECI-BEST's 2nd edition hackathon
-]
+// #cv-twocol("March 2024")[
+//   *Gamejam organized by Louvain-li-Nux*
+//   - Third place at a gamejam organized by Louvain-li-Nux
+// ]
 
-#cv-twocol("March 2023")[
-  *Hackathon 24h 1st edition organized by CECI-BEST*
-  - Third place at CECI-BEST's 1st edition hackathon
-]
+// #cv-twocol("November 2023")[
+//   *Hackathon 24h 2nd edition organized by CECI-BEST*
+//   - Second place at CECI-BEST's 2nd edition hackathon
+// ]
+
+// #cv-twocol("March 2023")[
+//   *Hackathon 24h 1st edition organized by CECI-BEST*
+//   - Third place at CECI-BEST's 1st edition hackathon
+// ]
 
 // =============================================================================
 // Projects
@@ -206,24 +199,29 @@
 ]
 
 #cv-onecol[
-  #link("https://github.com/Team-Denis/HackYeah2024")[#fa-github(size: 10pt) #h(3pt)*Scam Detection*]
-  - HackYeah 2024 winning project: Developed a browser extension that detects scam online stores
+  #link("https://github.com/AhouLucas")[#fa-github(size: 10pt) #h(3pt)*Other Projects*]
+  - Many other projects including course projects covering topics such as optimization, efficient programming, numerical methods, mathematical modelling, etc. as well as diverse personal ones
 ]
 
-#cv-onecol[
-  #link("https://github.com/Team-Denis/DenisTetris")[#fa-github(size: 10pt) #h(3pt)*Tetris AI Bot*]
-  - Tetris bot using NEAT genetic algorithm
-]
+// #cv-onecol[
+//   #link("https://github.com/Team-Denis/HackYeah2024")[#fa-github(size: 10pt) #h(3pt)*Scam Detection*]
+//   - HackYeah 2024 winning project: Developed a browser extension that detects scam online stores
+// ]
 
-#cv-onecol[
-  #link("https://github.com/AhouLucas/nes-emulator")[#fa-github(size: 10pt) #h(3pt)*NES Emulator*]
-  - NES Emulator written entirely in C
-]
+// #cv-onecol[
+//   #link("https://github.com/Team-Denis/DenisTetris")[#fa-github(size: 10pt) #h(3pt)*Tetris AI Bot*]
+//   - Tetris bot using NEAT genetic algorithm
+// ]
 
-#cv-onecol[
-  #link("https://github.com/AhouLucas/chip8-emulator")[#fa-github(size: 10pt) #h(3pt)*CHIP-8 Emulator*]
-  - CHIP-8 Interpreter written entirely in C
-]
+// #cv-onecol[
+//   #link("https://github.com/AhouLucas/nes-emulator")[#fa-github(size: 10pt) #h(3pt)*NES Emulator*]
+//   - NES Emulator written entirely in C
+// ]
+
+// #cv-onecol[
+//   #link("https://github.com/AhouLucas/chip8-emulator")[#fa-github(size: 10pt) #h(3pt)*CHIP-8 Emulator*]
+//   - CHIP-8 Interpreter written entirely in C
+// ]
 
 // =============================================================================
 // Languages
