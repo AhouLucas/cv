@@ -121,9 +121,16 @@ import Projects  from '../components/sections/Projects.astro';
   const SPEED  = 0.2;
   const BASE_SIZE = 20;
 
+  // Capture DPR at load time. window.devicePixelRatio rises with browser zoom,
+  // while window.innerWidth shrinks by the same factor, so the product
+  // innerWidth * (devicePixelRatio / BASE_DPR) stays constant across zoom levels.
+  // This keeps the canvas buffer at its original physical size regardless of zoom.
+  const BASE_DPR = window.devicePixelRatio;
+
   function resize() {
-    canvas.width  = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const dpr = window.devicePixelRatio / BASE_DPR;
+    canvas.width  = Math.round(window.innerWidth  * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
   }
   resize();
 
@@ -156,6 +163,7 @@ import Projects  from '../components/sections/Projects.astro';
   }
   animate();
 
-  window.addEventListener('resize', () => { resize(); });
+  window.addEventListener('resize', resize);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
 })();
 </script>
