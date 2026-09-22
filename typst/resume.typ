@@ -8,10 +8,10 @@
 
 #set page(
   paper: "us-letter",
-  margin: (top: 1cm, bottom: 1cm, left: 2cm, right: 2cm),
+  margin: (top: 1cm, bottom: 1cm, left: 1cm, right: 1cm),
 )
 
-#set text(size: 14pt)
+#set text(size: 12pt)
 #set par(leading: 0.65em, spacing: 0.65em)
 #show link: set text(fill: primary)
 #set list(marker: [•], indent: 4pt, body-indent: 6pt, spacing: 0.5cm)
@@ -83,7 +83,7 @@
   Engineering student with a Bachelor in Applied Mathematics and Computer Science. I am currently pursuing a Master's degree in Applied Mathematics at UCLouvain, with a growing interest in applying analytical and computational methods in the field of neuroscience — a direction I hope to continue pursuing further.
 
   #v(0.3em)
-  My master's thesis, supervised by Pr. Crèvecœur (IoNS/ICTEAM, UCLouvain), investigates how the sensorimotor system adapts reaching control when visual feedback is artificially delayed, building on the lab's optimal feedback control framework for modelling state estimation and control under sensory delay.
+  // My master's thesis, supervised by Pr. Crèvecœur (IoNS/ICTEAM, UCLouvain), investigates how the sensorimotor system adapts reaching control when visual feedback is artificially delayed, building on the lab's optimal feedback control framework for modelling state estimation and control under sensory delay.
 ]
 
 // =============================================================================
@@ -117,13 +117,13 @@
 #cv-section("Education")
 
 #cv-twocol("Aug 2026 – Jan 2027")[
-  *Erasmus+ Exchange*, KTH Royal Institute of Technology
+  *MEng in Applied and Computational Mathematics*, KTH
   - Participating in the Erasmus+ exchange program at KTH Royal Institute of Technology in Stockholm, Sweden
 ]
 
 #cv-twocol("Sept 2025 – Present")[
   *MEng in Applied Mathematics*, UCLouvain
-  - Currently pursuing a Master's degree in Applied Mathematics at UCLouvain
+  - My master's thesis, supervised by Pr. Crèvecœur (IoNS/ICTEAM, UCLouvain), investigates how the sensorimotor system adapts reaching control when visual feedback is artificially delayed, building on the lab's optimal feedback control framework for modelling state estimation and control under sensory delay.
 ]
 
 #cv-twocol("Sept 2022 – June 2025")[
@@ -133,22 +133,9 @@
 
 
 // =============================================================================
-// Technical Skills
-// =============================================================================
-
-#cv-section("Technical Skills")
-
-#cv-onecol[
-  *Areas of Specialization*: Applied Mathematics, Mathematical Modelling, Numerical Methods, Fast Implementations
-
-  *Programming*: Python (Fluent), C/C++ (Fluent), Java (Intermediate), Rust (Beginner), TypeScript (Beginner), Golang (Beginner)
-
-  *Others*: OpenCL, Docker, Version Control (Git), SQLite, Python Packages (NumPy, SciPy, Pandas, Matplotlib)
-]
-
-// =============================================================================
 // Grants & Awards
 // =============================================================================
+
 
 #cv-section("Grants & Awards")
 
@@ -181,6 +168,22 @@
 //   *Hackathon 24h 1st edition organized by CECI-BEST*
 //   - Third place at CECI-BEST's 1st edition hackathon
 // ]
+
+
+// =============================================================================
+// Technical Skills
+// =============================================================================
+
+#cv-section("Technical Skills")
+
+#cv-onecol[
+  *Areas of Specialization*: Applied Mathematics, Mathematical Modelling, Numerical Methods, Fast Implementations
+
+  *Programming*: Python (Fluent), C/C++ (Fluent), Java (Intermediate), Rust (Beginner), TypeScript (Beginner), Golang (Beginner)
+
+  *Others*: OpenCL, Docker, Version Control (Git), SQLite, Python Packages (NumPy, SciPy, Pandas, Matplotlib)
+]
+
 
 // =============================================================================
 // Projects
